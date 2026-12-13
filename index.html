@@ -111,13 +111,47 @@
         .land-acknowledgment p {
             margin: 0; /* Added to remove default margin */
         }
-    </style>
+    
+:root{--green:#60a053;--cream:#ecdcbd;--terra:#bb5743;--ink:#362a24;--yellow:#f6d265;--purple:#9892c9}
+*{box-sizing:border-box}body{font-family:Inter,system-ui,sans-serif;background:var(--cream);color:var(--ink);line-height:1.65}
+header{background:#4a3a32;color:var(--yellow);padding:48px 20px;text-align:center;border-bottom:10px solid var(--green)}
+header a{color:var(--yellow)}
+.tab-links{position:sticky;top:0;background:rgba(236,220,189,.94);backdrop-filter:blur(10px);display:flex;overflow-x:auto;gap:8px;padding:12px;justify-content:flex-start;z-index:10}
+.tab-links button{flex:0 0 auto;border:1px solid #d8c9a8;background:#fff;color:var(--ink);padding:10px 16px;border-radius:999px}
+.tab{background:transparent;padding:24px 16px;text-align:left}
+.tab-content{max-width:820px;margin:auto;background:#fffdf7;border-radius:20px;padding:clamp(20px,5vw,44px);box-shadow:0 10px 30px rgba(54,42,36,.12)}
+.tab-content li{background:#f7ecd2;border-radius:14px;padding:16px;margin:12px 0}
+#map-container{height:65vh;border-radius:20px;overflow:hidden;max-width:1000px;margin:auto}
+#map-container iframe{width:100%;height:100%;margin:0;border:0}
+footer{background:var(--green);color:var(--cream);padding:24px;text-align:center}
+.land-acknowledgment{background:var(--purple);color:#fff;max-width:820px;border-radius:16px}
+.fade-up{opacity:0;transform:translateY(24px);transition:.7s}
+.fade-up.visible{opacity:1;transform:none}
+
+body{background:#ecdcbd}
+header{background:#60a053;color:#ecdcbd;border-bottom:none}
+header a{color:#f6d265}
+.tab{background:#f6d265}
+.tab-content{background:transparent;box-shadow:none;padding:8px}
+.tab-content>h2,.tab-content>p{background:#fff;border-radius:16px;padding:20px;box-shadow:0 6px 18px rgba(54,42,36,.12);margin:14px 0}
+.tab-content li{background:#fff;border-radius:16px;padding:20px;box-shadow:0 6px 18px rgba(54,42,36,.12)}
+.tab-links{background:#ecdcbd}
+.tab-links button{background:#bb5743;color:#ecdcbd;border:none}
+.tab-links button:hover{background:#9892c9}
+
+#written_history .tab-content{position:relative}
+#written_history .tab-content:before{content:"";position:absolute;left:18px;top:0;bottom:0;width:4px;background:repeating-linear-gradient(#60a053 0 10px,transparent 10px 20px);border-radius:4px}
+#written_history h3{position:relative;margin-left:48px;background:#60a053;color:#ecdcbd;display:inline-block;padding:6px 14px;border-radius:999px}
+#written_history h3:before{content:"🍅";position:absolute;left:-42px;top:2px;font-size:20px}
+#written_history p{margin-left:48px}
+@media(max-width:640px){#written_history p,#written_history h3{margin-left:40px}}
+</style>
 </head>
 
 <body>
 
     <header>
-        <h1>Food at McGill Guidebook</h1>
+        <img src="logo-bag.png" style="width:min(200px,50vw);border-radius:18px"><h1>Food at McGill Guidebook</h1>
         <p>A comprehensive review and written history related to Food at McGill.</p>
         <p>This guidebook serves as a communal, living platform for initiatives related to Food at McGill.</p>
         <p><a href="food-at-mcgill-guidebook.pdf">📖 Download the print guidebook (PDF, March 2024 edition)</a></p>
@@ -140,7 +174,7 @@
         </div>
     </div>
 
-    <div id="introduction" class="tab">
+    <div id="introduction" class="tab"><img src="veg-intro.png" style="display:block;margin:auto;width:min(340px,80vw);border-radius:16px">
         <div class="tab-content">
             <h2>Getting Started with this Guide</h2>
             <p></p>  
@@ -181,7 +215,7 @@
     </div>
     
     
-    <div id="written_history" class="tab">
+    <div id="written_history" class="tab"><img src="veg-leaf.png" style="display:block;margin:auto;width:min(340px,80vw);border-radius:16px">
         <div class="tab-content">
             <h2>Written History</h2>
             <p>Providing a written history of the various food initiatives at McGill can serve to educate those curious about learning more about mobilization and student initiatives. Through reading the written history, students will be able to learn about past initiatives, and discover past initiatives and organizations that could potentially be revived in a future initiative.</p>
@@ -279,7 +313,7 @@
     </div>
     
 
-    <div id="resource_bank" class="tab">
+    <div id="resource_bank" class="tab"><img src="veg-bottom.png" style="display:block;margin:auto;width:min(340px,80vw);border-radius:16px">
         <div class="tab-content">
             <h2>Resource Bank</h2>
             <p><em><strong> This section provides a sample of available resources. For detailed information on each resource, please refer to the "Map" tab and hover over each location for additional details.</strong></em></p>
@@ -300,7 +334,7 @@
         </div>
     </div>
     
-    <div id="start_club" class="tab">
+    <div id="start_club" class="tab"><img src="veg-chili.png" style="display:block;margin:auto;width:min(340px,80vw);border-radius:16px">
         <div class="tab-content">
             <h2>How to Start a Club/Initiative</h2>
             <p>So you have an initiative idea, now what? It’s hard to navigate the system at McGill and figure out where to start when first ideating an initiative. We’ve compiled a list of resources and organizations that provide guidance on club formation, initiative formation, and funding.</p>
@@ -317,7 +351,7 @@
     
 
 
-    <div id="mobilization_efforts" class="tab">
+    <div id="mobilization_efforts" class="tab"><img src="veg-intro.png" style="display:block;margin:auto;width:min(340px,80vw);border-radius:16px">
         <div class="tab-content">
             <h2>Mobilization Efforts</h2>
             <p>There has been lots of momentum recently surrounding the McGill administration’s lack of attention towards the growing presence of post-secondary food insecurity in Montreal. Want to do something about it? There are many groups working towards student mobilization that are hoping to make a change in various causes.</p>
@@ -332,7 +366,7 @@
     </div>
     
 
-    <div id="interesting_projects" class="tab">
+    <div id="interesting_projects" class="tab"><img src="veg-leaf.png" style="display:block;margin:auto;width:min(340px,80vw);border-radius:16px">
         <div class="tab-content">
             <h2>Interesting Projects - past and present</h2>
             <p>Did you know that in the fall semester, 80% of the vegetables served at McGill dining halls come from the Mac Campus farms? Did you also know that this initiative actually started as a student SPF project? Here are some more interesting projects that have happened in the past, to educate curious students and also to perhaps inspire future initiatives. In our stakeholder consultations, we’ve found that McGill has a vibrant past of projects relating to food that unfortunately become left and forgotten once their founders graduate. In providing a list of past projects, we can hopefully inspire students interested in starting initiatives to instead revive an older project.</p>
@@ -341,7 +375,7 @@
     </div>
     
 
-    <div id="works_cited" class="tab">
+    <div id="works_cited" class="tab"><img src="veg-bottom.png" style="display:block;margin:auto;width:min(340px,80vw);border-radius:16px">
         <div class="tab-content">
             <h2>Works Cited and Further Reading</h2>
             <p>Food Justice. (2024, February 28). FoodPrint; FoodPrint. <a href="https://foodprint.org/issues/food-justice/" target="_blank">https://foodprint.org/issues/food-justice/</a></p>
@@ -355,9 +389,8 @@
 
 
     <footer>
-        <p>© March 2024  Edition Food at McGill Guidebook | compiled by Catherine Chen, Antonia Guo,
-            Yinghan Tian, and Nikos Wildhaber-Riley </p>
-    </footer>
+        <p>© March 2024 Edition · Food at McGill Guidebook</p><p>Compiled by Catherine Chen, Antonia Guo, Yinghan Tian, and Nikos Wildhaber-Riley</p>
+    <p>Map and website created by Antonia Guo</p></footer>
 
     <div class="land-acknowledgment">
         <p>We also recognize that McGill University
@@ -383,6 +416,6 @@
         }
     </script>
 
-</body>
+<script>const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('visible')));document.querySelectorAll('.tab-content>h2,.tab-content>p,.tab-content li,header,.land-acknowledgment').forEach(el=>{el.classList.add('fade-up');io.observe(el)});</script></body>
 
 </html>
